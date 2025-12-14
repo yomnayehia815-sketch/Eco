@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoClean — Street Cleaning Donations</title>
+  <style>
+    :root {
+      --bg: #f6fbf9;
+      --card: #ffffff;
+      --accent: #1e8b4b;
+      --accent-2: #2fb16d;
+      --muted: #6b7280;
+      --danger: #e45b5b;
+      --glass: rgba(255, 255, 255, 0.7);
+      font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      background: linear-gradient(180deg, #f0fbf6 0%, #f6fbf9 100%);
+      color: #0b2a22;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+
+    header {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 6px 20px rgba(30, 139, 75, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.12);
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      align-items: center
+    }
+
+    nav a {
+      padding: .5rem .9rem;
+      border-radius: 8px;
+      transition: all .18s
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.08)
+    }
+
+    .cta {
+      background: white;
+      color: var(--accent);
+      padding: .5rem .9rem;
+      border-radius: 10px;
+      font-weight: 700
+    }
+
+    .cta:hover {
+      opacity: .95
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 2rem;
+      padding: 2.4rem;
+      max-width: 1200px;
+      margin: 1.2rem auto;
+      width: 100%
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(2, 20, 10, 0.04)
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      margin-bottom: .6rem
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1rem
+    }
+
+    .quick-stats {
+      display: flex;
+      gap: .8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap
+    }
+
+    .stat {
+      background: linear-gradient(180deg, #f7fff8, #f0fff4);
+      padding: .7rem 1rem;
+      border-radius: 10px;
+      min-width: 120px;
+      text-align: center
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.1rem
+    }
+
+    .stat span {
+      font-size: .85rem;
+      color: var(--muted)
+    }
+
+    .donate-box {
+      padding: 1.2rem;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fff, #fbfff8);
+      box-shadow: 0 8px 24px rgba(20, 60, 20, 0.05)
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: .35rem
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      padding: .7rem;
+      border-radius: 10px;
+      border: 1px solid #e6efe6;
+      font-size: 1rem
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(45, 140, 75, 0.12);
+      border-color: var(--accent)
+    }
+
+    .small {
+      font-size: .88rem;
+      color: var(--muted)
+    }
+
+    .flex {
+      display: flex;
+      gap: .6rem
+    }
+
+    .inline {
+      display: inline-block
+    }
+
+
+    .campaigns {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.2rem 2.4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem
+    }
+
+    .campaign {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: .7rem
+    }
+
+    .campaign h3 {
+      margin-bottom: .25rem
+    }
+
+    .progress {
+      height: 12px;
+      background: #eef7ef;
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .progress>span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0%
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: .2rem
+    }
+
+
+    .panel {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 1rem
+    }
+
+    .donors,
+    .admin {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04)
+    }
+
+    .donor {
+      display: flex;
+      justify-content: space-between;
+      padding: .6rem 0;
+      border-bottom: 1px dashed #eef6ee
+    }
+
+    .donor:last-child {
+      border-bottom: none
+    }
+
+    .actions {
+      display: flex;
+      gap: .6rem;
+      justify-content: flex-end
+    }
+
+
+    footer {
+      background: linear-gradient(180deg, #f3fbf6, #ecf8f0);
+      padding: 1.6rem;
+      border-top: 1px solid #e5f4e9;
+      margin-top: auto
+    }
+
+    footer .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      padding: 0 1.2rem
+    }
+
+    .social a {
+      display: inline-block;
+      margin-left: .6rem;
+      padding: .45rem;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04)
+    }
+
+
+    @media(max-width:980px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .panel-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:520px) {
+      header {
+        padding: .8rem 1rem
+      }
+
+      .hero {
+        padding: 1rem
+      }
+
+      .logo {
+        width: 44px;
+        height: 44px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">EC</div>
+      <div>
+        <div style="font-weight:800">EcoClean</div>
+        <div style="font-size:.86rem;color:rgba(255,255,255,0.9)">Street and Public Area Cleaning</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#campaigns">Campaigns</a>
+      <a href="#how">How We Help</a>
+      <a href="#donors">Supporters</a>
+      <a class="cta" id="createCampaignBtn">Start Campaign</a>
+    </nav>
+  </header>
+
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-card">
+      <h1 id="heroTitle">Clean Your Area, Share the Good</h1>
+      <p>EcoClean is a platform for collecting donations to clean streets and public areas — our goal is to transform donations into actual cleaning campaigns through field partners and volunteers. In this prototype version, you can create campaigns, collect donations (simulated), and track progress.</p>
+
+      <div class="quick-stats" role="status" aria-live="polite">
+        <div class="stat"><strong id="totalRaised">0 EGP</strong><span>Total Donations</span></div>
+        <div class="stat"><strong id="campaignCount">0</strong><span>Active Campaigns</span></div>
+        <div class="stat"><strong id="donorCount">0</strong><span>Donors</span></div>
+      </div>
+
+      <div style="margin-top:1.25rem;display:flex;gap:.8rem;flex-wrap:wrap">
+        <a href="#campaigns" class="cta">View Campaigns</a>
+        <button id="quickDonate"
+          style="background:transparent;border:2px solid var(--accent);color:var(--accent);padding:.5rem .9rem;border-radius:10px;font-weight:700">Quick Donate</button>
+      </div>
+
+      <div style="margin-top:1.1rem" id="how">
+        <h3 class="small" style="margin-bottom:.45rem">How We Work:</h3>
+        <ol class="small" style="color:var(--muted);line-height:1.6">
+          <li>Create a cleaning campaign with a financial goal and field date.</li>
+          <li>Receive donations from people (simulated here)</li>
+          <li>Execute the campaign with volunteers or field partners.</li>
+          <li>Update campaign status and share report after completion.</li>
+        </ol>
+      </div>
+    </div>
+
+
+    <aside class="donate-box" aria-labelledby="donateTitle">
+      <h3 id="donateTitle">Donate to a Specific Campaign</h3>
+      <p class="small">Choose a campaign or enter an amount for quick donation (simulation).</p>
+
+      <label for="selectCampaign">Campaign</label>
+      <select id="selectCampaign">
+        <option value="">— Select Campaign —</option>
+      </select>
+
+      <label for="donorName">Name (optional)</label>
+      <input id="donorName" placeholder="Donor name">
+
+      <label for="amount">Amount in EGP</label>
+      <input id="amount" type="number" min="1" placeholder="Example: 50">
+
+      <div style="display:flex;gap:.6rem;margin-top:.5rem">
+        <button id="donateBtn">Donate Now</button>
+        <button id="donateAnon" style="background:#f3f3f3;color:var(--accent)">Donate Anonymously</button>
+      </div>
+
+      <p class="small" style="margin-top:.8rem">Note: This is a donation simulation system to demonstrate the project as a prototype.</p>
+    </aside>
+  </section>
+
+
+  <section id="campaigns" class="campaigns" aria-label="Cleaning Campaigns">
+
+  </section>
+
+  <section class="panel">
+    <div class="panel-grid">
+      <div class="donors" id="donorsPanel">
+        <h3>Donors and Campaigns Log</h3>
+        <div id="donorsList" style="margin-top:.6rem"></div>
+      </div>
+
+      <div class="admin" id="adminPanel">
+        <h3>Basic Admin Panel</h3>
+        <p class="small">You can create a new campaign (no backend needed in the prototype version).</p>
+
+        <label>Campaign Name</label>
+        <input id="campTitle" placeholder="Example: Rose District Cleanup">
+
+        <label>Financial Goal (EGP)</label>
+        <input id="campGoal" type="number" min="100" placeholder="Example: 2000">
+
+        <label>Execution Date</label>
+        <input id="campDate" type="date">
+
+        <label>Short Description</label>
+        <textarea id="campDesc" rows="3" placeholder="What will we do?"></textarea>
+
+        <div style="display:flex;gap:.6rem;margin-top:.6rem">
+          <button id="createCamp">Create Campaign</button>
+          <button id="exportCsv" style="background:#fff;border:1px solid #e6efe6">Export Donors (CSV)</button>
+        </div>
+
+        <div style="margin-top:.8rem">
+          <p class="small">Sharing: Create a link for each campaign that can be copied and shared.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <strong>EcoClean</strong>
+        <div class="small" style="margin-top:.4rem;color:var(--muted)">An experimental project for collecting donations to clean streets — Front-End Prototype</div>
+      </div>
+
+      <div style="text-align:right">
+        <div class="small">Contact Us</div>
+        <div style="margin-top:.4rem">
+          <span class="small">contact@ecoclean.org</span>
+          <div class="social" style="margin-top:.4rem">
+            <a href="#" title="Facebook">Fb</a>
+            <a href="#" title="Instagram">IG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    const STORAGE = {
+      CAMPAIGNS: 'ecoclean_campaigns_v1',
+      DONATIONS: 'ecoclean_donations_v1'
+    };
+
+
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    function save(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+    function load(key) { try { return JSON.parse(localStorage.getItem(key) || '[]') } catch (e) { return [] } }
+    function money(x) { return Number(x).toLocaleString('en-US') + ' EGP'; }
+
+
+    function seedCampaigns() {
+      const existing = load(STORAGE.CAMPAIGNS);
+      if (existing.length) return;
+      const demo = [
+        { id: genId(), title: "Rose District Cleanup", goal: 3000, raised: 450, date: dateAdd(7), desc: "Street cleaning, plastic collection, and painting light poles", createdAt: Date.now() },
+        { id: genId(), title: "Nile Corniche Cleanup Campaign", goal: 8000, raised: 1200, date: dateAdd(14), desc: "Cleaning the X area corniche and awareness", createdAt: Date.now() },
+        { id: genId(), title: "Alexandria Beaches Campaign", goal: 12000, raised: 3200, date: dateAdd(21), desc: "Beach cleaning and raising awareness among beachgoers", createdAt: Date.now() }
+      ];
+      save(STORAGE.CAMPAIGNS, demo);
+    }
+
+    function genId() { return 'c_' + Math.random().toString(36).slice(2, 9); }
+    function dateAdd(days) { const d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); }
+
+
+    function renderCampaigns() {
+      const container = document.getElementById('campaigns');
+      container.innerHTML = '';
+      const camps = load(STORAGE.CAMPAIGNS).sort((a, b) => new Date(a.date) - new Date(b.date));
+      document.getElementById('campaignCount').textContent = camps.length;
+      const sel = $('#selectCampaign');
+      sel.innerHTML = '<option value="">— Select Campaign —</option>';
+
+      camps.forEach(c => {
+        const el = document.createElement('article');
+        el.className = 'campaign';
+        const pct = Math.min(100, Math.round(((c.raised || 0) / c.goal) * 100));
+        el.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h3>${escapeHtml(c.title)}</h3>
+              <div class="small">${escapeHtml(c.desc)}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Execution Date</div>
+              <div style="font-weight:800">${c.date}</div>
+            </div>
+          </div>
+          <div class="progress" aria-valuenow="${pct}" role="progressbar" aria-label="Progress percentage">
+            <span style="width:${pct}%"></span>
+          </div>
+          <div class="meta">
+            <div><strong>${money(c.raised || 0)}</strong> of ${money(c.goal)}</div>
+            <div class="small">${pct}% Complete</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:.4rem;margin-top:.6rem">
+            <button class="donateNow inline" data-id="${c.id}">Donate to Campaign</button>
+            <button class="share inline" data-id="${c.id}">Copy Link</button>
+            <button class="report inline" data-id="${c.id}" style="background:transparent;border:1px solid #eee">Report Mismanagement</button>
+          </div>
+        `;
+        container.appendChild(el);
+
+        const opt = document.createElement('option');
+        opt.value = c.id; opt.textContent = c.title;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderDonors() {
+      const list = document.getElementById('donorsList');
+      list.innerHTML = '';
+      const donations = load(STORAGE.DONATIONS).slice().reverse();
+      document.getElementById('donorCount').textContent = donations.length;
+      const total = donations.reduce((s, d) => s + Number(d.amount), 0);
+      document.getElementById('totalRaised').textContent = money(total);
+
+      if (!donations.length) {
+        list.innerHTML = '<p class="small">No donations yet — be the first to contribute!</p>';
+        return;
+      }
+      donations.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'donor';
+        el.innerHTML = `<div style="max-width:70%"><div style="font-weight:700">${escapeHtml(d.name || 'Anonymous Donor')}</div><div class="small">${escapeHtml(d.campaignTitle || 'General Donation')} • ${new Date(d.date).toLocaleString('en-US')}</div></div><div style="text-align:right"><div style="font-weight:800">${money(d.amount)}</div></div>`;
+        list.appendChild(el);
+      });
+    }
+
+    $('#createCamp').addEventListener('click', () => {
+      const title = $('#campTitle').value.trim();
+      const goal = Number($('#campGoal').value);
+      const date = $('#campDate').value;
+      const desc = $('#campDesc').value.trim();
+      if (!title || !goal || !date) { alert('Please fill in campaign name, goal, and date'); return; }
+      const camps = load(STORAGE.CAMPAIGNS);
+      const item = { id: genId(), title, goal, raised: 0, date, desc, createdAt: Date.now() };
+      camps.push(item); save(STORAGE.CAMPAIGNS, camps);
+      $('#campTitle').value = ''; $('#campGoal').value = ''; $('#campDate').value = ''; $('#campDesc').value = '';
+      renderCampaigns(); alert('Campaign created successfully — you can share it now!');
+    });
+
+
+    function addDonation({ name, amount, campaignId, anon }) {
+      const camps = load(STORAGE.CAMPAIGNS);
+      const campaign = camps.find(c => c.id === campaignId) || null;
+      const donations = load(STORAGE.DONATIONS);
+      const item = {
+        id: 'd_' + Math.random().toString(36).slice(2, 9),
+        name: anon ? null : (name || 'Anonymous Donor'),
+        amount: Number(amount),
+        campaignId: campaign ? campaign.id : null,
+        campaignTitle: campaign ? campaign.title : 'General Donation',
+        date: new Date().toISOString()
+      };
+      donations.push(item);
+      save(STORAGE.DONATIONS, donations);
+
+      if (campaign) {
+        campaign.raised = (Number(campaign.raised) || 0) + Number(amount);
+        save(STORAGE.CAMPAIGNS, camps);
+      }
+      renderCampaigns(); renderDonors();
+    }
+
+    $('#donateBtn').addEventListener('click', () => {
+      const name = $('#donorName').value.trim();
+      const amount = Number($('#amount').value);
+      const campId = $('#selectCampaign').value || null;
+      if (!amount || amount <= 0) { alert('Enter a valid amount'); return; }
+      addDonation({ name, amount, campaignId: campId, anon: false });
+      $('#donorName').value = ''; $('#amount').value = '';
+      alert('Thank you for your donation! (simulation)');
+    });
+
+    $('#donateAnon').addEventListener('click', () => {
+      const amount = Number($('#amount').value);
+      const campId = $('#selectCampaign').value || null;
+      if (!amount || amount <= 0) { alert('Enter a valid amount'); return; }
+      addDonation({ name: null, amount, campaignId: campId, anon: true });
+      $('#donorName').value = ''; $('#amount').value = '';
+      alert('Anonymous donation recorded (simulation).');
+    });
+
+
+    $('#quickDonate').addEventListener('click', () => {
+      const camps = load(STORAGE.CAMPAIGNS);
+      const firstId = camps.length ? camps[0].id : null;
+      const amount = prompt('Enter donation amount in EGP (simulation):', '50');
+      if (!amount) return;
+      addDonation({ name: 'Quick Donation', amount: Number(amount), campaignId: firstId, anon: false });
+      alert('Thank you — your quick donation has been recorded (simulation).');
+    });
+
+
+    document.addEventListener('click', (e) => {
+      if (e.target.matches('.donateNow')) {
+        const id = e.target.dataset.id;
+        $('#selectCampaign').value = id;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (e.target.matches('.share')) {
+        const id = e.target.dataset.id;
+        const url = new URL(location.href);
+        url.hash = 'campaign=' + id;
+        navigator.clipboard?.writeText(url.toString()).then(() => alert('Campaign link copied!'));
+      } else if (e.target.matches('.report')) {
+        alert('Internal report logged — will be reviewed by the team (simulation)');
+      }
+    });
+
+
+    $('#exportCsv').addEventListener('click', () => {
+      const rows = load(STORAGE.DONATIONS);
+      if (!rows.length) { alert('No donations to export'); return; }
+      const header = ['id', 'name', 'amount', 'campaignId', 'campaignTitle', 'date'];
+      const csv = [header.join(',')].concat(rows.map(r => {
+        return [r.id, safeCsv(r.name), r.amount, r.campaignId, safeCsv(r.campaignTitle), r.date].join(',');
+      })).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'ecoclean_donations.csv'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    function handleHash() {
+      if (location.hash.startsWith('#campaign=')) {
+        const id = location.hash.split('=')[1];
+        $('#selectCampaign').value = id || '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      }
+    }
+
+
+    function escapeHtml(s = '') { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function safeCsv(v = '') { return '"' + String((v === null || v === undefined) ? '' : v).replace(/"/g, '""') + '"'; }
+
+
+    seedCampaigns();
+    renderCampaigns();
+    renderDonors();
+    handleHash();
+
+
+    window.addEventListener('storage', () => { renderCampaigns(); renderDonors(); });
+
+
+    ['campTitle', 'campGoal', 'campDate'].forEach(id => {
+      $(`#${id}`).addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); $('#createCamp').click(); }
+      });
+    });
+  </script>
+</body>
+
+</html>
